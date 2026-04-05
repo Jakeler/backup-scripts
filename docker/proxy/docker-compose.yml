@@ -20,6 +20,7 @@ services:
             - immich_default
             - monitoring_default
             - dns_ip6net
+            - homebox_default
 
 networks:
     immich_default:
@@ -28,4 +29,5 @@ networks:
         external: true
     dns_ip6net:
         external: true
-        
+    homebox_default:
+        external: true

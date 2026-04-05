@@ -1,0 +1,15 @@
+services:
+    homebox:
+        image: ghcr.io/sysadminsmedia/homebox:latest
+        container_name: homebox
+        restart: always
+        environment:
+            - HBOX_LOG_LEVEL=info
+            - HBOX_LOG_FORMAT=text
+            - HBOX_WEB_MAX_UPLOAD_SIZE=100
+            # Please consider allowing analytics to help us improve Homebox (basic computer information, no personal data)
+            - HBOX_OPTIONS_ALLOW_ANALYTICS=false
+        volumes:
+            - ./data:/data/:z
+        # ports:
+        #     - 7745:7745

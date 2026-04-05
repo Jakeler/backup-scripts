@@ -29,6 +29,15 @@
     reverse_proxy immich-server:2283
   }
 
+  @homebox host homebox.nas.jklr.org
+  handle @homebox {
+    reverse_proxy homebox:7745 {
+      header_up X-Forwarded-Proto {scheme}
+      header_up X-Forwarded-For {remote_host}
+      header_up X-Real-IP {remote_host}
+    }
+  }
+
   # Fallback for otherwise unhandled domains
   handle {
     respond "Domain not recognized" 404
