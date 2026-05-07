@@ -1,0 +1,48 @@
+services:
+  homeassistant:
+    container_name: iot-homeassistant
+    image: "ghcr.io/home-assistant/home-assistant:stable"
+    volumes:
+      - ./homeassistant-data:/config:Z
+      # - /etc/localtime:/etc/localtime:ro
+      # - /run/dbus:/run/dbus:ro
+    restart: unless-stopped
+    # privileged: true # Not needed? Crazy that there is no explanation
+    network_mode: host
+    environment:
+      TZ: Europe/Berlin
+
+  # openthread-border-router:
+  #   image: openthread/border-router:latest
+  #   container_name: iot-thread-border-router
+  #   restart: unless-stopped
+  #   network_mode: host
+  #   cap_add:
+  #     - NET_ADMIN
+  #   devices:
+  #     - /dev/serial/by-id/usb-1a86_USB_Single_Serial_5B5F097400-if00:/dev/ttyUSB0
+  #     - /dev/net/tun
+  #   environment:
+  #     OT_RCP_DEVICE: "spinel+hdlc+uart:///dev/ttyUSB0?uart-baudrate=460800"
+  #     OT_INFRA_IF: eno1
+  #     OT_THREAD_IF: wpan0
+  #     OT_LOG_LEVEL: 6
+  #     OT_REST_LISTEN_ADDR: "0.0.0.0"
+  #     OT_REST_LISTEN_PORT: 8081
+  #   volumes:
+  #     - ./thread-data:/data:Z
+
+  matter-server:
+    image: ghcr.io/matter-js/python-matter-server:stable
+    container_name: iot-matter-server
+    restart: unless-stopped
+    network_mode: host # Required for mDNS to work correctly
+    # security_opt:
+    #   # Needed for Bluetooth via dbus
+    #   - apparmor:unconfined
+    volumes:
+      - ./matter-data:/data:Z
+      # Required for Bluetooth via D-Bus
+      # - /run/dbus:/run/dbus:ro
+    # If you adjust command line, make sure to pass the default CMD arguments too:
+    #command: --storage-path /data --paa-root-cert-dir /data/credentials --bluetooth-adapter 0

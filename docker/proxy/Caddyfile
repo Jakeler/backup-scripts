@@ -38,6 +38,21 @@
     }
   }
 
+  @homeassistant host hass.nas.jklr.org
+  handle @homeassistant {
+    reverse_proxy host.docker.internal:8123
+  }
+
+  @matter host matter.nas.jklr.org
+  handle @matter {
+    reverse_proxy host.docker.internal:5580
+  }
+
+  @thread host thread.nas.jklr.org
+  handle @thread {
+    reverse_proxy 192.168.1.31:80
+  }
+
   # Fallback for otherwise unhandled domains
   handle {
     respond "Domain not recognized" 404

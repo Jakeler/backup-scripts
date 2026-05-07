@@ -21,6 +21,8 @@ services:
             - monitoring_default
             - dns_ip6net
             - homebox_default
+        extra_hosts: # for homeassistant with host networking
+            - "host.docker.internal:host-gateway"
 
 networks:
     immich_default:
