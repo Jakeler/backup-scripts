@@ -22,7 +22,8 @@ https://dns.switch.ch/dns-query
 https://doh.applied-privacy.net/query
 
 # local dhcp
-[//lan/]fd00:bad:a55:1::1
+[//]192.168.1.1:53
+[/fritz.box/]192.168.1.1
 
 ### Fallback
 # https://dns10.quad9.net/dns-query

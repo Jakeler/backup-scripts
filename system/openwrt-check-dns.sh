@@ -3,10 +3,11 @@
 # --- Install ---
 # Add with crontab -e: * * * * * ash /etc/monitoring/check.sh
 # or via luci /cgi-bin/luci/admin/system/crontab
+# requires: apk add curl
 
 # --- Configuration ---
-DOMAIN="nas-server.lan"
-SERVER="192.168.1.100"
+DOMAIN="nas-server"
+SERVER="10.0.0.100"
 LOCKFILE="/tmp/dns_check.lock"
 
 SERVICE_URL='https://mon.nas.jklr.org/api/health'
@@ -26,12 +27,14 @@ send_telegram() {
 
 # DNS failover to builtin resolver
 enable_custom_dns() {
-    uci set dhcp.lan.dhcp_option="6,$SERVER"
+    uci set firewall.cfg103837.enabled='1'
+    # uci set dhcp.lan.dhcp_option="6,$SERVER"
     uci commit
     /sbin/reload_config
 }
 disable_custom_dns() {
-    uci delete dhcp.lan.dhcp_option
+    uci set firewall.cfg103837.enabled='0'
+    # uci delete dhcp.lan.dhcp_option
     uci commit
     /sbin/reload_config
 }

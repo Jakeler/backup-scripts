@@ -50,7 +50,7 @@
 
   @thread host thread.nas.jklr.org
   handle @thread {
-    reverse_proxy 192.168.1.31:80
+    reverse_proxy 10.0.0.101:80
   }
 
   # Fallback for otherwise unhandled domains
