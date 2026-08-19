@@ -38,6 +38,7 @@
     }
   }
 
+
   @homeassistant host hass.nas.jklr.org
   handle @homeassistant {
     reverse_proxy host.docker.internal:8123
@@ -47,11 +48,22 @@
   handle @matter {
     reverse_proxy host.docker.internal:5580
   }
-
+  
   @thread host thread.nas.jklr.org
   handle @thread {
     reverse_proxy 10.0.0.101:80
   }
+
+
+  @3dp host 3dp.nas.jklr.org
+  handle @3dp {
+    reverse_proxy 10.0.0.55:5000
+  }
+  @3dp-cam host 3dp-cam.nas.jklr.org
+  handle @3dp-cam {
+    reverse_proxy 10.0.0.55:8080
+  }
+
 
   # Fallback for otherwise unhandled domains
   handle {
