@@ -33,7 +33,7 @@ services:
   #     - ./thread-data:/data:Z
 
   matter-server:
-    image: ghcr.io/matter-js/python-matter-server:stable
+    image: ghcr.io/matter-js/matterjs-server:stable
     container_name: iot-matter-server
     restart: unless-stopped
     network_mode: host # Required for mDNS to work correctly
@@ -44,5 +44,7 @@ services:
       - ./matter-data:/data:Z
       # Required for Bluetooth via D-Bus
       # - /run/dbus:/run/dbus:ro
+    environment:
+      TZ: Europe/Berlin
     # If you adjust command line, make sure to pass the default CMD arguments too:
-    command: --storage-path /data --paa-root-cert-dir /data/credentials --log-level DEBUG
+    command: --storage-path /data --ble-proxy --enable-time-sync --log-level debug
