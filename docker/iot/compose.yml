@@ -48,3 +48,10 @@ services:
       TZ: Europe/Berlin
     # If you adjust command line, make sure to pass the default CMD arguments too:
     command: --storage-path /data --ble-proxy --enable-time-sync --log-level debug
+
+  opencode:
+    image: ghcr.io/anomalyco/opencode:2.4.6
+    container_name: iot-agent
+    restart: unless-stopped
+    extra_hosts:
+    - "host.docker.internal:host-gateway"
