@@ -1,6 +1,13 @@
+# request_key() only searches the session keyring; link root's user keyring
+# into it so systemd-cryptsetup can see the cached passphrase when run via sudo
+# (pam_keyinit only does this for real logins)
+keyctl link @u @s
+
 echo "Unlocking main storage x2"
-cryptsetup open /dev/nvme0n1 luks0
-cryptsetup open /dev/nvme1n1 luks1
+# password-cache=yes: type the passphrase once per group; the second volume
+# of the pair is then unlocked from the kernel keyring
+systemd-cryptsetup attach luks0 /dev/nvme0n1 - password-cache=yes
+systemd-cryptsetup attach luks1 /dev/nvme1n1 - password-cache=yes
 
 mount /dev/mapper/luks0 /mnt
 
@@ -11,8 +18,8 @@ btrfs fi show /mnt
 
 
 echo "Unlocking archive storage x2"
-cryptsetup open /dev/sdb luks-sdb
-cryptsetup open /dev/sdc luks-sdc
+systemd-cryptsetup attach luks-sdb /dev/sdb - password-cache=yes
+systemd-cryptsetup attach luks-sdc /dev/sdc - password-cache=yes
 
 mount /dev/mapper/luks-sdb /mnt/archive
 
@@ -30,7 +37,7 @@ hdparm -y /dev/sdb /dev/sdc
 
 
 echo "Unlocking deploy keys"
-cryptsetup open /mnt/software/backup-scripts/docker/certs/deploy_keys keys
+systemd-cryptsetup attach keys /mnt/software/backup-scripts/docker/certs/deploy_keys - password-cache=no
 mount /dev/mapper/keys /root/keys
 
 
